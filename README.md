@@ -1,41 +1,25 @@
-# Predict-to-Chip: AI-Driven Microfluidic Organ-on-a-Chip Workbench
+# Predict-to-Chip
 
-An open-source computational prototyping workbench that translates **physiological shear-stress targets** and **drug concentration gradient requirements** into validated microchannel dimensions and 3D-printable `.STL` master molds.
+An open-source microfluidic design workbench that converts target wall shear stress and drug concentration profiles into printable microchannel dimensions and fabrication files.
 
-## Key Capabilities
-1. **Neural Surrogate Inverse Design (`optimizer/inverse_design.py`):** Uses a `scikit-learn` MLP neural surrogate paired with constrained `SciPy` optimization to solve rectangular microchannel dimensions `(width, height)` from target biological wall shear stress (`dyn/cm²`) and perfusion flow rates (`µL/min`).
-2. **Microfluidic Physics & Fabrication Guardrails (`physics/fluidics.py`):** Evaluates Hagen–Poiseuille wall shear stress, hydraulic pressure drop, laminar flow verification (`Re < 10`), and minimum feature printability checks.
-3. **Concentration-Gradient Perturbation Solver (`physics/gradient.py`):** Models steady-state drug concentrations across parallel tissue chambers for dose-response and nephrotoxicity testing.
-4. **Parametric 3D Mold Generation (`cad/chip_builder.py`):** Generates watertight 3D master molds (`STL`) ready for slicing or PDMS soft-lithography workflows alongside machine-readable JSON perturbation protocols.
+## Core Modules
 
-## Repository Structure
+- `app.py`: Interactive Streamlit interface for running inverse design, gradient calculations, and 3D previews.
+- `inverse_design.py`: Neural surrogate modeling paired with constrained SciPy optimization to size channel width and height from shear-stress and flow-rate targets.
+- `fluidics.py`: Analytical fluid mechanics solver calculating wall shear stress, pressure drop, laminar flow limits, and printability bounds.
+- `gradient.py`: Steady-state concentration solver modeling drug distribution across parallel culture chambers.
+- `chip_builder.py`: Parametric CAD generator exporting watertight 3D master molds in `.stl` format.
+- `gcode_generator.py` & `serial_controller.py`: Toolpath generation and serial hardware communication for fabrication workflows.
+- `test_pipeline.py`: Automated verification suite checking physics equations, optimization bounds, and mesh exports.
 
-```text
-predict-to-chip/
-├── app.py
-├── requirements.txt
-├── README.md
-├── physics/
-│   ├── __init__.py
-│   ├── fluidics.py
-│   └── gradient.py
-├── optimizer/
-│   ├── __init__.py
-│   └── inverse_design.py
-├── cad/
-│   ├── __init__.py
-│   └── chip_builder.py
-└── tests/
-    └── test_pipeline.py
-```
+## Installation & Usage
 
-## Quick Start
+Install dependencies and run the test suite or web interface:
 
-```bash
-pip install -r requirements.txt
-pytest
-streamlit run app.py
-```
+    pip install -r requirements.txt
+    pytest
+    streamlit run app.py
 
-## Disclaimer
-Developed strictly as an academic research and computational prototyping tool. All generated geometries should undergo downstream finite-element verification (e.g., COMSOL Multiphysics) prior to physical fabrication.
+## Research Note
+
+This tool is built for rapid computational prototyping. Generated geometries should be verified with full finite-element CFD simulations before physical fabrication.
