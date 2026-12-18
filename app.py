@@ -4,13 +4,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from cad.chip_builder import (
+from chip_builder import (
     export_triangles_to_ascii_stl,
     generate_gradient_chip_triangles,
 )
-from optimizer.inverse_design import MicrofluidicSurrogateOptimizer
-from physics.fluidics import analyze_rectangular_channel
-from physics.gradient import simulate_christmas_tree_gradient
+from inverse_design import MicrofluidicSurrogateOptimizer
+from fluidics import analyze_rectangular_channel
+from gradient import simulate_christmas_tree_gradient
 
 st.set_page_config(
     page_title="Predict-to-Chip | AI Microfluidic Designer",

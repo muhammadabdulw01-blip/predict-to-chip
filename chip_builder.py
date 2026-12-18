@@ -97,5 +97,4 @@ def export_triangles_to_ascii_stl(
         lines.append("    endloop")
         lines.append("  endfacet")
     lines.append(f"endsolid {solid_name}")
-    return "
-".join(lines)
+    return "\n".join(lines)

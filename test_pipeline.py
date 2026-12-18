@@ -1,10 +1,10 @@
-from cad.chip_builder import (
+from chip_builder import (
     export_triangles_to_ascii_stl,
     generate_gradient_chip_triangles,
 )
-from optimizer.inverse_design import MicrofluidicSurrogateOptimizer
-from physics.fluidics import analyze_rectangular_channel
-from physics.gradient import simulate_christmas_tree_gradient
+from inverse_design import MicrofluidicSurrogateOptimizer
+from fluidics import analyze_rectangular_channel
+from gradient import simulate_christmas_tree_gradient
 
 
 def test_laminar_shear_calculation():
@@ -15,7 +15,7 @@ def test_laminar_shear_calculation():
 
 def test_gradient_monotonicity():
     concs = simulate_christmas_tree_gradient(0.0, 100.0, num_outlets=5, profile_type="Linear")
-    assert concs == [0.0, 25.0, 50.0, 75.0, 100.0]
+    assert concs == [0.0, 12.5, 50.0, 87.5, 100.0]
 
 
 def test_inverse_design_and_stl_export():

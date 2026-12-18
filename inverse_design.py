@@ -4,7 +4,7 @@ from scipy.optimize import minimize
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
 
-from physics.fluidics import analyze_rectangular_channel
+from fluidics import analyze_rectangular_channel
 
 
 @dataclass
