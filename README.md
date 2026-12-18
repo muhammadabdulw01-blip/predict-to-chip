@@ -3,6 +3,7 @@
 An open-source microfluidic design workbench that converts target wall shear stress and drug concentration profiles into printable microchannel dimensions and fabrication files.
 
 ## Core Modules
+<img width="1591" height="744" alt="image" src="https://github.com/user-attachments/assets/78b940b1-c2c6-4bcf-856b-cc77547e5f0f" />
 
 - `app.py`: Interactive Streamlit interface for running inverse design, gradient calculations, and 3D previews.
 - `inverse_design.py`: Neural surrogate modeling paired with constrained SciPy optimization to size channel width and height from shear-stress and flow-rate targets.
